@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/ergophile-logo.webp" alt="Ergophile logo" width="260">
+</p>
+
 # Milky Way & Solar System — 3D Cosmic Simulation
 An interactive, real-time 3D WebGL simulation of our **Milky Way Galaxy**, **Solar System**, **Relativistic Black Holes**, **Real Observed Galaxies**, and **Laniakea Supercluster Cosmic Flow** by **Md Faisal**—built with zero external libraries, images, or CDNs.
 [🌐 Open the live simulation](https://orbit-ergophile.github.io/Interactive-3D-Milky-Way-simulation/) &nbsp; · &nbsp; [View source on GitHub](https://github.com/orbit-ergophile/Interactive-3D-Milky-Way-simulation)
