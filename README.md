@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/ergophile-logo.webp" alt="Ergophile logo" width="260">
+  <img src="asset/ergophile-logo.webp" alt="Ergophile logo" width="260">
 </p>
 
 # Milky Way & Solar System — 3D Cosmic Simulation
