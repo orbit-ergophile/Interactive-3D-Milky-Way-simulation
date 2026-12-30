@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Milky Way &amp; Solar System — Complete 3D Cosmic Simulation</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<canvas id="gl-canvas"></canvas>
+<div id="markers-layer"></div>
+<div id="mode-banner">Entering the Solar System…</div>
+
+<div class="top-hud">
+  <div class="title-card">
+    <div class="title-row">
+      <h1 id="hud-title">Milky Way 3D</h1>
+      <span class="badge" id="hud-badge">80,000 Stars · Local Group</span>
+    </div>
+    <p class="subtitle" id="hud-subtitle">Drag to orbit · Scroll/pinch to zoom · Zoom out for Andromeda &amp; Magellanic Clouds, or into Solar System. Visuals are illustrative.</p>
+  </div>
+
+  <div class="top-center">
+    <div class="search-wrap">
+      <input type="text" id="search-input" placeholder="Search stars, planets…" autocomplete="off" aria-label="Search celestial objects">
+      <div id="search-results"></div>
+    </div>
+    <button class="icon-btn" id="multiverse-btn" title="Explore Real Galaxies in Our Universe (G)">Galaxies</button>
+    <button class="icon-btn" id="flow-btn" title="Map Where We Are Heading in 3D (V)">Our Path</button>
+    <button class="icon-btn" id="tour-btn" title="Guided Cosmic Tour (T)">Tour</button>
+    <button class="icon-btn" id="measure-btn" title="Measure Distance & Light Time (M)">Measure</button>
+    <button class="icon-btn off" id="audio-btn" title="Toggle Web Audio Space Ambience">Audio: Off</button>
+  </div>
+
+  <div class="time-card">
+    <div class="time-label" id="time-label">Cosmic Time Elapsed</div>
+    <div class="time-value" id="time-counter">0.0 Myr</div>
+    <div class="time-sub" id="orbit-counter">0.00 Solar orbits</div>
+  </div>
+</div>
+
+<div id="tour-card">
+  <div class="tour-top">
+    <span class="tour-step" id="tour-step">Guided Cosmic Tour · 1 / 9</span>
+    <button class="close-btn" id="tour-stop" aria-label="Stop tour">&times;</button>
+  </div>
+  <p class="tour-text" id="tour-text"></p>
+  <div class="tour-actions">
+    <button class="icon-btn" id="tour-prev">&larr; Prev</button>
+    <button class="icon-btn active" id="tour-next">Next &rarr;</button>
+  </div>
+</div>
+
+<div id="measure-card">
+  <div class="info-header" style="margin-bottom:4px;">
+    <div>
+      <div class="info-category">Cosmic Distance Calculator</div>
+      <div style="font-size:14px;font-weight:600;">Distance &amp; Light-Travel Time</div>
+    </div>
+    <button class="close-btn" id="measure-close" aria-label="Close distance calculator">&times;</button>
+  </div>
+  <div class="measure-row">
+    <select id="measure-a" aria-label="First object"></select>
+    <select id="measure-b" aria-label="Second object"></select>
+  </div>
+  <div class="measure-stats">
+    <div class="metric-box"><div class="metric-label">Distance</div><div class="metric-value" id="meas-dist">—</div></div>
+    <div class="metric-box"><div class="metric-label">Light-Travel Time</div><div class="metric-value" id="meas-light">—</div></div>
+    <div class="metric-box"><div class="metric-label">Voyager 1 (~17 km/s)</div><div class="metric-value" id="meas-voyager">—</div></div>
+    <div class="metric-box"><div class="metric-label">Scale Mode</div><div class="metric-value" id="meas-mode">Real Astronomy</div></div>
+  </div>
+</div>
+
+<aside class="info-panel" id="info-panel" aria-live="polite">
+  <div class="info-header">
+    <div>
+      <div class="info-category" id="info-category">Region</div>
+      <h2 class="info-title" id="info-title">Sagittarius A*</h2>
+    </div>
+    <button class="close-btn" id="close-info" aria-label="Close information panel">&times;</button>
+  </div>
+  <div class="illus-wrap">
+    <canvas id="illus-canvas"></canvas>
+    <span class="illus-caption">Illustrative animation</span>
+  </div>
+  <div class="info-metrics">
+    <div class="metric-box"><div class="metric-label" id="metric1-label">Distance from Earth</div><div class="metric-value" id="info-dist-earth">—</div></div>
+    <div class="metric-box"><div class="metric-label" id="metric2-label">From Galactic Centre</div><div class="metric-value" id="info-dist-gc">—</div></div>
+  </div>
+  <button class="enter-solar-btn" id="enter-solar-btn">Zoom Inside the Solar System &rarr;</button>
+  <p class="info-desc" id="info-desc"></p>
+  <p class="info-note" id="info-note">Visuals are illustrative; distances and orbital facts reflect current astronomical measurements.</p>
+</aside>
+
+<div class="bottom-dock">
+  <div class="jump-bar" id="jump-bar"></div>
+  <div class="sliders-bar">
+    <div class="btn-group">
+      <button class="icon-btn" id="pause-btn" title="Space">Pause</button>
+      <button class="icon-btn" id="grid-btn" title="Toggle coordinate rings">Grid</button>
+      <button class="icon-btn solar-only" id="orbits-btn">Orbits</button>
+      <button class="icon-btn solar-only" id="labels-btn">Labels</button>
+      <button class="icon-btn solar-only off" id="scale-btn" title="Toggle true relative planet sizes">True Size: Off</button>
+      <input type="date" id="date-picker" class="solar-only" min="1900-01-01" max="2100-12-31" title="Real planetary alignment date (1900–2100)">
+    </div>
+    <div class="slider-group">
+      <label for="speed-slider">Time Speed</label>
+      <input type="range" id="speed-slider" min="0" max="100" step="0.5" value="22">
+      <span class="slider-val" id="speed-val">4.8 Myr/s</span>
+    </div>
+    <div class="slider-group">
+      <label for="zoom-slider">Zoom</label>
+      <input type="range" id="zoom-slider" min="0" max="100" step="0.2" value="36">
+      <span class="slider-val" id="zoom-val">98 kly</span>
+    </div>
+    <span id="scale-badge">Scale: 10 kly rings</span>
+  </div>
+</div>
+
+<div id="fallback-msg">
+  <div>
+    <h2>WebGL Unavailable</h2>
+    <p style="margin-top:8px;color:#98a8cc;">Your browser or device does not appear to support WebGL, which is required for this 3D simulation.</p>
+  </div>
+</div>
+
+
+  <!-- Astronomical Data Catalogs -->
+  <script src="js/data/milky-way.js"></script>
+  <script src="js/data/galaxies.js"></script>
+  <script src="js/data/cosmic-flow.js"></script>
+  <script src="js/data/solar-system.js"></script>
+
+  <!-- Core 3D Engine & Shaders -->
+  <script src="js/math.js"></script>
+  <script src="js/shaders.js"></script>
+  <script src="js/webgl.js"></script>
+  <script src="js/geometry.js"></script>
+
+  <!-- Audio, HUD Illustrations & Interaction -->
+  <script src="js/audio.js"></script>
+  <script src="js/illustrations.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/controls.js"></script>
+
+  <!-- 60 FPS Render Loop -->
+  <script src="js/renderer.js"></script>
+</body>
+</html>
